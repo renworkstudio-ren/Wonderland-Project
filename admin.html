@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id" class="auth-locked">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Wonderland Project</title>
+  <meta name="description" content="Dashboard admin Wonderland Project.">
+  <meta name="theme-color" content="#FAF6F0">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+
+  <header class="admin-topbar">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo" data-brand-logo hidden></span>
+        <span class="brand-name" data-brand-text>Wonderland Project</span>
+      </a>
+      <div class="admin-topbar-actions">
+        <a class="btn btn-sm btn-ghost" href="index.html">Lihat Situs</a>
+        <button type="button" class="btn btn-sm btn-danger-ghost" data-logout>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <div class="admin-head">
+        <div>
+          <p class="eyebrow">Dashboard Admin</p>
+          <h1 class="page-title">Kelola Konten</h1>
+          <p class="admin-sub">Semua data disimpan di browser ini memakai localStorage. Gunakan tab Backup &amp; Keluar untuk mencadangkan atau memulihkan data.</p>
+        </div>
+      </div>
+
+      <div class="admin-shell">
+        <nav class="admin-tabs" aria-label="Bagian dashboard">
+          <button type="button" class="tab-btn is-active" data-tab="identity" aria-pressed="true">Identitas &amp; Media</button>
+          <button type="button" class="tab-btn" data-tab="lineup" aria-pressed="false">Lineup / Anggota</button>
+          <button type="button" class="tab-btn" data-tab="showreel" aria-pressed="false">Showreel &amp; Event</button>
+          <button type="button" class="tab-btn" data-tab="gallery" aria-pressed="false">Galeri</button>
+          <button type="button" class="tab-btn" data-tab="booking" aria-pressed="false">Booking &amp; Kontak</button>
+          <button type="button" class="tab-btn" data-tab="backup" aria-pressed="false">Backup &amp; Keluar</button>
+        </nav>
+
+        <div class="admin-panels">
+
+          <!-- Identitas & Media -->
+          <section class="admin-panel" data-panel="identity">
+            <form id="identityForm" class="admin-card" novalidate>
+              <div class="admin-card-head">
+                <h2>Identitas &amp; Media</h2>
+                <p>Data utama yang tampil di beranda dan halaman profil.</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="idName">Nama Performer</label>
+                  <input id="idName" type="text" data-field="name" maxlength="80" placeholder="Wonderland Project">
+                </div>
+                <div class="form-row">
+                  <label for="idTagline">Tagline</label>
+                  <input id="idTagline" type="text" data-field="tagline" maxlength="140" placeholder="Tagline singkat performer">
+                </div>
+                <div class="form-row">
+                  <label for="idLogoUrl">URL Logo</label>
+                  <input id="idLogoUrl" type="url" data-field="logoUrl" data-preview="logoPreview" inputmode="url" placeholder="https://...">
+                  <div class="img-preview" id="logoPreview" hidden>
+                    <span class="img-fallback">Gambar tidak dapat dimuat</span>
+                    <img alt="Pratinjau logo" onerror="this.parentElement.classList.add('is-broken')">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="idHeroUrl">URL Gambar Hero</label>
+                  <input id="idHeroUrl" type="url" data-field="heroImageUrl" data-preview="heroPreview" inputmode="url" placeholder="https://...">
+                  <div class="img-preview img-preview-wide" id="heroPreview" hidden>
+                    <span class="img-fallback">Gambar tidak dapat dimuat</span>
+                    <img alt="Pratinjau gambar hero" onerror="this.parentElement.classList.add('is-broken')">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="idGenre">Genre / Gaya Tampilan</label>
+                  <input id="idGenre" type="text" data-field="genre" maxlength="120" placeholder="Contoh: Dance cover, stage performance">
+                </div>
+                <div class="form-row">
+                  <label for="idAffiliation">Afiliasi</label>
+                  <input id="idAffiliation" type="text" data-field="affiliation" maxlength="140" placeholder="Contoh: Komunitas, grup, atau sekolah">
+                </div>
+                <div class="form-row form-row-full">
+                  <label for="idBio">Bio / Cerita</label>
+                  <textarea id="idBio" data-field="bio" rows="6" placeholder="Tulis cerita singkat tentang performer..."></textarea>
+                  <p class="field-hint">Setiap baris baru akan menjadi paragraf terpisah di halaman profil.</p>
+                </div>
+              </div>
+
+              <div class="stats-editor">
+                <div class="stats-editor-head">
+                  <div>
+                    <h3>Statistik / Highlight</h3>
+                    <p class="field-hint">Tampil di beranda jika diisi. Kosongkan atau hapus semua baris untuk menyembunyikan bagian ini.</p>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-ghost" data-add-stat>+ Tambah Statistik</button>
+                </div>
+                <div class="stats-rows" id="statRows"></div>
+              </div>
+
+              <p class="form-error" data-form-error hidden role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan Identitas</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Lineup / Anggota -->
+          <section class="admin-panel" data-panel="lineup" hidden>
+            <form id="memberForm" class="admin-card" novalidate>
+              <div class="admin-card-head">
+                <h2 data-form-title>Tambah Anggota</h2>
+                <p>Isi nama, peran, dan tautan foto anggota lineup.</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="memberName">Nama</label>
+                  <input id="memberName" type="text" data-field="name" maxlength="80" placeholder="Nama anggota">
+                </div>
+                <div class="form-row">
+                  <label for="memberRole">Peran / Posisi</label>
+                  <input id="memberRole" type="text" data-field="role" maxlength="80" placeholder="Contoh: Vocal &amp; Dance">
+                </div>
+                <div class="form-row">
+                  <label for="memberPhoto">URL Foto</label>
+                  <input id="memberPhoto" type="url" data-field="photoUrl" data-preview="memberPhotoPreview" inputmode="url" placeholder="https://...">
+                  <div class="img-preview" id="memberPhotoPreview" hidden>
+                    <span class="img-fallback">Gambar tidak dapat dimuat</span>
+                    <img alt="Pratinjau foto anggota" onerror="this.parentElement.classList.add('is-broken')">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="memberLink">Tautan Profil (opsional)</label>
+                  <input id="memberLink" type="url" data-field="profileUrl" inputmode="url" placeholder="https://...">
+                </div>
+              </div>
+              <p class="form-error" data-form-error hidden role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><span data-submit-label>Tambah Anggota</span></button>
+                <button type="button" class="btn btn-ghost" data-cancel-edit hidden>Batal</button>
+              </div>
+            </form>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Daftar Anggota Lineup</h3>
+              </div>
+              <ul class="admin-list" id="memberList"></ul>
+            </div>
+          </section>
+
+          <!-- Showreel & Event -->
+          <section class="admin-panel" data-panel="showreel" hidden>
+            <form id="videoForm" class="admin-card" novalidate>
+              <div class="admin-card-head">
+                <h2 data-form-title>Tambah Video</h2>
+                <p>Video penampilan atau showreel dengan tautan dan thumbnail opsional.</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="videoTitle">Judul Video</label>
+                  <input id="videoTitle" type="text" data-field="title" maxlength="120" placeholder="Judul video atau showreel">
+                </div>
+                <div class="form-row">
+                  <label for="videoUrl">Tautan Video</label>
+                  <input id="videoUrl" type="url" data-field="url" inputmode="url" placeholder="https://...">
+                </div>
+                <div class="form-row">
+                  <label for="videoThumb">URL Thumbnail</label>
+                  <input id="videoThumb" type="url" data-field="thumbnailUrl" data-preview="videoThumbPreview" inputmode="url" placeholder="https://...">
+                  <div class="img-preview img-preview-wide" id="videoThumbPreview" hidden>
+                    <span class="img-fallback">Gambar tidak dapat dimuat</span>
+                    <img alt="Pratinjau thumbnail video" onerror="this.parentElement.classList.add('is-broken')">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="videoCategory">Kategori</label>
+                  <input id="videoCategory" type="text" data-field="category" maxlength="60" placeholder="Contoh: Showreel, Cover">
+                </div>
+                <div class="form-row">
+                  <label for="videoYear">Tahun</label>
+                  <input id="videoYear" type="text" data-field="year" inputmode="numeric" maxlength="4" placeholder="Contoh: 2026">
+                </div>
+              </div>
+              <p class="form-error" data-form-error hidden role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><span data-submit-label>Tambah Video</span></button>
+                <button type="button" class="btn btn-ghost" data-cancel-edit hidden>Batal</button>
+              </div>
+            </form>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Daftar Video &amp; Showreel</h3>
+              </div>
+              <ul class="admin-list" id="videoList"></ul>
+            </div>
+
+            <form id="eventForm" class="admin-card" novalidate>
+              <div class="admin-card-head">
+                <h2 data-form-title>Tambah Event</h2>
+                <p>Event mendatang atau riwayat event yang sudah selesai.</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="eventName">Nama Event</label>
+                  <input id="eventName" type="text" data-field="name" maxlength="120" placeholder="Nama event">
+                </div>
+                <div class="form-row">
+                  <label for="eventDate">Tanggal</label>
+                  <input id="eventDate" type="date" data-field="date">
+                </div>
+                <div class="form-row">
+                  <label for="eventStatus">Status</label>
+                  <select id="eventStatus" data-field="status">
+                    <option value="upcoming">Akan datang</option>
+                    <option value="past">Selesai</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="eventLocation">Lokasi</label>
+                  <input id="eventLocation" type="text" data-field="location" maxlength="120" placeholder="Kota atau venue">
+                </div>
+                <div class="form-row form-row-full">
+                  <label for="eventUrl">Tautan Event (opsional)</label>
+                  <input id="eventUrl" type="url" data-field="url" inputmode="url" placeholder="https://...">
+                </div>
+              </div>
+              <p class="form-error" data-form-error hidden role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><span data-submit-label>Tambah Event</span></button>
+                <button type="button" class="btn btn-ghost" data-cancel-edit hidden>Batal</button>
+              </div>
+            </form>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Daftar Event</h3>
+              </div>
+              <ul class="admin-list" id="eventList"></ul>
+            </div>
+          </section>
+
+          <!-- Galeri -->
+          <section class="admin-panel" data-panel="gallery" hidden>
+            <form id="galleryForm" class="admin-card" novalidate>
+              <div class="admin-card-head">
+                <h2 data-form-title>Tambah Foto</h2>
+                <p>Tambahkan foto lewat URL, lengkap dengan keterangan dan kategori.</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-row form-row-full">
+                  <label for="galleryUrl">URL Foto</label>
+                  <input id="galleryUrl" type="url" data-field="imageUrl" data-preview="galleryPreview" inputmode="url" placeholder="https://...">
+                  <div class="img-preview img-preview-wide" id="galleryPreview" hidden>
+                    <span class="img-fallback">Gambar tidak dapat dimuat</span>
+                    <img alt="Pratinjau foto galeri" onerror="this.parentElement.classList.add('is-broken')">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="galleryCaption">Keterangan</label>
+                  <input id="galleryCaption" type="text" data-field="caption" maxlength="140" placeholder="Keterangan singkat foto">
+                </div>
+                <div class="form-row">
+                  <label for="galleryCategory">Kategori / Event</label>
+                  <input id="galleryCategory" type="text" data-field="category" maxlength="60" placeholder="Contoh: Event, Latihan">
+                </div>
+              </div>
+              <p class="form-error" data-form-error hidden role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><span data-submit-label>Tambah Foto</span></button>
+                <button type="button" class="btn btn-ghost" data-cancel-edit hidden>Batal</button>
+              </div>
+            </form>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Daftar Foto Galeri</h3>
+              </div>
+              <ul class="admin-list" id="galleryList"></ul>
+            </div>
+          </section>
+
+          <!-- Booking & Kontak -->
+          <section class="admin-panel" data-panel="booking" hidden>
+            <form id="bookingForm" class="admin-card" novalidate>
+              <div class="admin-card-head">
+                <h2>Technical Rider &amp; Kontak Langsung</h2>
+                <p>Info teknis panggung serta kontak WhatsApp dan email yang tampil di halaman Booking.</p>
+              </div>
+              <div class="form-grid">
+                <h3 class="form-subhead">Info Teknis Panggung</h3>
+                <div class="form-row">
+                  <label for="riderDuration">Durasi Tampil</label>
+                  <input id="riderDuration" type="text" data-field="duration" maxlength="100" placeholder="Contoh: 20-30 menit">
+                </div>
+                <div class="form-row">
+                  <label for="riderAudio">Kebutuhan Audio</label>
+                  <input id="riderAudio" type="text" data-field="audio" maxlength="240" placeholder="Contoh: Mic, speaker, mixer">
+                </div>
+                <div class="form-row">
+                  <label for="riderStage">Kebutuhan Panggung</label>
+                  <input id="riderStage" type="text" data-field="stage" maxlength="240" placeholder="Contoh: Luas panggung, listrik">
+                </div>
+                <div class="form-row form-row-full">
+                  <label for="riderNotes">Catatan</label>
+                  <textarea id="riderNotes" data-field="notes" rows="3" placeholder="Catatan tambahan untuk penyelenggara"></textarea>
+                </div>
+
+                <h3 class="form-subhead">Kontak Langsung</h3>
+                <div class="form-row">
+                  <label for="contactWhatsapp">WhatsApp</label>
+                  <input id="contactWhatsapp" type="text" data-field="whatsapp" maxlength="120" placeholder="Nomor WhatsApp atau tautan wa.me">
+                </div>
+                <div class="form-row">
+                  <label for="contactEmail">Email</label>
+                  <input id="contactEmail" type="email" data-field="email" maxlength="140" placeholder="nama@domain.com">
+                </div>
+              </div>
+              <p class="form-error" data-form-error hidden role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan Info Booking</button>
+              </div>
+            </form>
+
+            <form id="socialForm" class="admin-card" novalidate>
+              <div class="admin-card-head">
+                <h2 data-form-title>Tambah Tautan Sosial</h2>
+                <p>Instagram, WhatsApp Channel, TikTok, YouTube, atau tautan lain.</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="socialLabel">Label</label>
+                  <input id="socialLabel" type="text" data-field="label" maxlength="60" placeholder="Contoh: Instagram">
+                </div>
+                <div class="form-row">
+                  <label for="socialUrl">URL</label>
+                  <input id="socialUrl" type="url" data-field="url" inputmode="url" placeholder="https://...">
+                </div>
+              </div>
+              <p class="form-error" data-form-error hidden role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><span data-submit-label>Tambah Tautan</span></button>
+                <button type="button" class="btn btn-ghost" data-cancel-edit hidden>Batal</button>
+              </div>
+            </form>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Daftar Tautan Sosial</h3>
+              </div>
+              <ul class="admin-list" id="socialList"></ul>
+            </div>
+
+            <form id="faqForm" class="admin-card" novalidate>
+              <div class="admin-card-head">
+                <h2 data-form-title>Tambah FAQ</h2>
+                <p>Pertanyaan umum seputar booking dan penampilan.</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-row form-row-full">
+                  <label for="faqQuestion">Pertanyaan</label>
+                  <input id="faqQuestion" type="text" data-field="question" maxlength="160" placeholder="Tulis pertanyaan">
+                </div>
+                <div class="form-row form-row-full">
+                  <label for="faqAnswer">Jawaban</label>
+                  <textarea id="faqAnswer" data-field="answer" rows="4" placeholder="Tulis jawaban"></textarea>
+                </div>
+              </div>
+              <p class="form-error" data-form-error hidden role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><span data-submit-label>Tambah FAQ</span></button>
+                <button type="button" class="btn btn-ghost" data-cancel-edit hidden>Batal</button>
+              </div>
+            </form>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Daftar FAQ</h3>
+              </div>
+              <ul class="admin-list" id="faqList"></ul>
+            </div>
+          </section>
+
+          <!-- Backup & Keluar -->
+          <section class="admin-panel" data-panel="backup" hidden>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h2>Backup &amp; Restore</h2>
+                <p>Unduh semua data konten sebagai file JSON, atau pulihkan dari file backup.</p>
+              </div>
+              <div class="backup-actions">
+                <button type="button" class="btn btn-primary" data-export>Export JSON</button>
+                <button type="button" class="btn btn-ghost" data-import-trigger>Import JSON</button>
+                <input type="file" id="importFile" accept="application/json,.json" hidden>
+              </div>
+              <p class="field-hint">Data yang diekspor hanya berisi konten situs. Kredensial admin tidak ikut disimpan. Import akan mengganti seluruh konten yang ada saat ini.</p>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h2>Keluar</h2>
+                <p>Akhiri sesi admin di browser ini.</p>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-danger" data-logout>Logout</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

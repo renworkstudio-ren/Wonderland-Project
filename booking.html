@@ -137,23 +137,44 @@
       e.preventDefault()
       if (submitBtn) submitBtn.disabled = true
 
-      const { error } = await supabase.from('bookings').insert([
-        {
-          nama: document.getElementById('nama').value.trim(),
-          kontak: document.getElementById('kontak').value.trim(),
-          tanggal_event: document.getElementById('tanggal_event').value || null,
-          paket_atau_pesan: document.getElementById('paket_atau_pesan').value.trim(),
-          status: 'pending'
-        }
-      ])
+      const dataBooking = {
+        nama: document.getElementById('nama').value.trim(),
+        kontak: document.getElementById('kontak').value.trim(),
+        tanggal_event: document.getElementById('tanggal_event').value || null,
+        paket_atau_pesan: document.getElementById('paket_atau_pesan').value.trim(),
+        status: 'pending'
+      }
 
-      if (submitBtn) submitBtn.disabled = false
+      // 1. Simpan ke Supabase
+      const { error } = await supabase.from('bookings').insert([dataBooking])
 
       if (error) {
+        if (submitBtn) submitBtn.disabled = false
         alert('Gagal kirim booking: ' + error.message)
         return
       }
 
+      // 2. Kirim notif ke Gmail via FormSubmit
+      try {
+        await fetch('https://formsubmit.co/ajax/wlproject888@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `Booking Baru Wonderland Project: ${dataBooking.nama}`,
+            Nama: dataBooking.nama,
+            Kontak: dataBooking.kontak,
+            Tanggal_Event: dataBooking.tanggal_event || '-',
+            Pesan: dataBooking.paket_atau_pesan
+          })
+        })
+      } catch (err) {
+        console.warn('Notif email gagal, data tetap tersimpan di Supabase:', err)
+      }
+
+      if (submitBtn) submitBtn.disabled = false
       alert('Booking berhasil dikirim!')
       form.reset()
     })

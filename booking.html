@@ -122,15 +122,12 @@
   </footer>
 
   <script src="script.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script type="module">
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
     const EMAILJS_PUBLIC_KEY = 'u8dlBr-dDV13cHTfa'
     const EMAILJS_SERVICE_ID = 'service_00acc06'
     const EMAILJS_TEMPLATE_ID = 'template_trt4391'
-
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY })
 
     const supabase = createClient(
       'https://cyihnmmbxjdzaiwbipmt.supabase.co',
@@ -161,19 +158,35 @@
         return
       }
 
-      // 2. Kirim notifikasi email via EmailJS
+      // 2. Kirim notifikasi email via EmailJS (REST API)
       try {
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-          name: dataBooking.nama,
-          nama: dataBooking.nama,
-          kontak: dataBooking.kontak,
-          tanggal_event: dataBooking.tanggal_event || '-',
-          paket_atau_pesan: dataBooking.paket_atau_pesan,
-          message: `Nama: ${dataBooking.nama}\nKontak: ${dataBooking.kontak}\nTanggal: ${dataBooking.tanggal_event || '-'}\nPesan: ${dataBooking.paket_atau_pesan}`
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: EMAILJS_SERVICE_ID,
+            template_id: EMAILJS_TEMPLATE_ID,
+            user_id: EMAILJS_PUBLIC_KEY,
+            template_params: {
+              name: dataBooking.nama,
+              nama: dataBooking.nama,
+              kontak: dataBooking.kontak,
+              tanggal_event: dataBooking.tanggal_event || '-',
+              paket_atau_pesan: dataBooking.paket_atau_pesan,
+              message: `Nama: ${dataBooking.nama}\nKontak: ${dataBooking.kontak}\nTanggal: ${dataBooking.tanggal_event || '-'}\nPesan: ${dataBooking.paket_atau_pesan}`
+            }
+          })
         })
+        if (!res.ok) {
+          const teks = await res.text()
+          if (submitBtn) submitBtn.disabled = false
+          alert('EmailJS HTTP ' + res.status + ': ' + teks)
+          form.reset()
+          return
+        }
       } catch (err) {
         if (submitBtn) submitBtn.disabled = false
-        alert('Booking tersimpan di database, tapi email gagal: ' + (err?.text || err?.message || err))
+        alert('Booking tersimpan di database, tapi email gagal: ' + (err?.message || err))
         form.reset()
         return
       }

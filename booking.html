@@ -154,9 +154,9 @@
         return
       }
 
-      // 2. Kirim notif ke Gmail via FormSubmit
+      // 2. Kirim notif ke Gmail via FormSubmit + tampilkan respon
       try {
-        await fetch('https://formsubmit.co/ajax/wlproject888@gmail.com', {
+        const res = await fetch('https://formsubmit.co/ajax/wlproject888@gmail.com', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -170,8 +170,10 @@
             Pesan: dataBooking.paket_atau_pesan
           })
         })
+        const hasil = await res.json()
+        alert('Status email: ' + JSON.stringify(hasil))
       } catch (err) {
-        console.warn('Notif email gagal, data tetap tersimpan di Supabase:', err)
+        alert('Email gagal fetch: ' + err.message)
       }
 
       if (submitBtn) submitBtn.disabled = false

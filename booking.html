@@ -11,6 +11,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+  <script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+
+  const supabase = createClient(
+    'https://cyihnmmbxjdzaiwbipmt.supabase.co',
+    'sb_publishable_DfN4Okn04sa-N93b4gCy3A_ypxTK1IP'
+  )
+
+  const form = document.querySelector('form') // sesuaikan selector jika id/class form berbeda
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+
+    const { error } = await supabase.from('bookings').insert([
+      {
+        nama: document.getElementById('nama').value,
+        kontak: document.getElementById('kontak').value,
+        tanggal_event: document.getElementById('tanggal_event').value,
+        paket_atau_pesan: document.getElementById('paket_atau_pesan').value,
+        status: 'pending'
+      }
+    ])
+
+    if (error) {
+      alert('Gagal kirim booking: ' + error.message)
+      return
+    }
+
+    alert('Booking berhasil dikirim!')
+    form.reset()
+  })
+  </script>
 <body data-page="booking">
 
   <header class="site-header" data-site-header>

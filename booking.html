@@ -11,38 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-  <script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-
-  const supabase = createClient(
-    'https://cyihnmmbxjdzaiwbipmt.supabase.co',
-    'sb_publishable_DfN4Okn04sa-N93b4gCy3A_ypxTK1IP'
-  )
-
-  const form = document.querySelector('form') // sesuaikan selector jika id/class form berbeda
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault()
-
-    const { error } = await supabase.from('bookings').insert([
-      {
-        nama: document.getElementById('nama').value,
-        kontak: document.getElementById('kontak').value,
-        tanggal_event: document.getElementById('tanggal_event').value,
-        paket_atau_pesan: document.getElementById('paket_atau_pesan').value,
-        status: 'pending'
-      }
-    ])
-
-    if (error) {
-      alert('Gagal kirim booking: ' + error.message)
-      return
-    }
-
-    alert('Booking berhasil dikirim!')
-    form.reset()
-  })
-  </script>
 <body data-page="booking">
 
   <header class="site-header" data-site-header>
@@ -92,6 +60,34 @@
 
     <section class="section">
       <div class="container">
+        <article class="panel-card">
+          <h2 class="card-title">Form Booking</h2>
+          <p class="card-sub">Isi data acara di bawah ini untuk mengajukan jadwal penampilan.</p>
+          <form id="booking-form" style="display:grid; gap:12px; margin-top:16px;">
+            <div>
+              <label for="nama">Nama / Instansi</label><br>
+              <input id="nama" type="text" required placeholder="Contoh: Event Anime Semarang" style="width:100%; padding:10px; margin-top:4px;">
+            </div>
+            <div>
+              <label for="kontak">Kontak (WA / Email / IG)</label><br>
+              <input id="kontak" type="text" required placeholder="Contoh: 0812xxxx / @event" style="width:100%; padding:10px; margin-top:4px;">
+            </div>
+            <div>
+              <label for="tanggal_event">Tanggal Event</label><br>
+              <input id="tanggal_event" type="date" style="width:100%; padding:10px; margin-top:4px;">
+            </div>
+            <div>
+              <label for="paket_atau_pesan">Paket / Detail Pesan</label><br>
+              <textarea id="paket_atau_pesan" rows="4" required placeholder="Tuliskan lokasi, durasi, atau kebutuhan penampilan..." style="width:100%; padding:10px; margin-top:4px;"></textarea>
+            </div>
+            <button type="submit" style="padding:12px 16px; cursor:pointer;">Kirim Booking</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">FAQ</p>
@@ -126,5 +122,41 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+
+    const supabase = createClient(
+      'https://cyihnmmbxjdzaiwbipmt.supabase.co',
+      'sb_publishable_DfN4Okn04sa-N93b4gCy3A_ypxTK1IP'
+    )
+
+    const form = document.getElementById('booking-form')
+    const submitBtn = form?.querySelector('button[type="submit"]')
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      if (submitBtn) submitBtn.disabled = true
+
+      const { error } = await supabase.from('bookings').insert([
+        {
+          nama: document.getElementById('nama').value.trim(),
+          kontak: document.getElementById('kontak').value.trim(),
+          tanggal_event: document.getElementById('tanggal_event').value || null,
+          paket_atau_pesan: document.getElementById('paket_atau_pesan').value.trim(),
+          status: 'pending'
+        }
+      ])
+
+      if (submitBtn) submitBtn.disabled = false
+
+      if (error) {
+        alert('Gagal kirim booking: ' + error.message)
+        return
+      }
+
+      alert('Booking berhasil dikirim!')
+      form.reset()
+    })
+  </script>
 </body>
 </html>
